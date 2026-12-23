@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}파이썬 쇼핑몰{% endblock %}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Malgun Gothic", system-ui, sans-serif; background: #f5f6f8; color: #222; }
+    header { background: #2b59c3; color: #fff; padding: 12px 24px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    header a { color: #fff; text-decoration: none; }
+    header .logo { font-size: 1.3rem; font-weight: bold; margin-right: auto; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .flash { background: #fff8d6; border: 1px solid #f0d96b; padding: 10px 14px; border-radius: 6px; margin-bottom: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
+    .card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .card a { color: inherit; text-decoration: none; }
+    .thumb { height: 120px; border-radius: 8px; background: linear-gradient(135deg, #c9d6ff, #e2e2e2); display: flex; align-items: center; justify-content: center; font-size: 2rem; margin-bottom: 10px; }
+    .price { color: #d6336c; font-weight: bold; }
+    .muted { color: #888; font-size: .9rem; }
+    table { width: 100%; border-collapse: collapse; background: #fff; }
+    th, td { padding: 10px; border-bottom: 1px solid #eee; text-align: left; }
+    input, textarea, button { font: inherit; padding: 8px; border: 1px solid #ccc; border-radius: 6px; }
+    button, .btn { background: #2b59c3; color: #fff; border: none; cursor: pointer; padding: 8px 14px; border-radius: 6px; text-decoration: none; display: inline-block; }
+    button.danger { background: #d9480f; }
+    button:disabled { background: #aaa; cursor: not-allowed; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+<header>
+  <a class="logo" href="{{ url_for('index') }}">🛒 파이썬 쇼핑몰</a>
+  <form action="{{ url_for('index') }}" method="get">
+    <input name="q" placeholder="상품 검색" value="{{ q or '' }}">
+  </form>
+  <a href="{{ url_for('cart') }}">장바구니 ({{ cart_count }})</a>
+  {% if g.user %}
+    <a href="{{ url_for('orders') }}">주문내역</a>
+    {% if g.user.is_admin %}<a href="{{ url_for('admin') }}">관리자</a>{% endif %}
+    <span>{{ g.user.username }}님</span>
+    <a href="{{ url_for('logout') }}">로그아웃</a>
+  {% else %}
+    <a href="{{ url_for('login') }}">로그인</a>
+    <a href="{{ url_for('register') }}">회원가입</a>
+  {% endif %}
+</header>
+<main>
+  {% for msg in get_flashed_messages() %}<div class="flash">{{ msg }}</div>{% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

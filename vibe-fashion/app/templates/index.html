@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="일상에 새로운 감각을 더하는 VIBE-FASHION">
+  <title>VIBE-FASHION | 일상을 입는 새로운 감각</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
+</head>
+<body>
+  <div class="announcement">YOUR EVERYDAY, YOUR VIBE <span>✳</span> 나만의 무드를 발견해 보세요</div>
+
+  <header class="site-header">
+    <nav class="container-fluid nav-inner" aria-label="메인 메뉴">
+      <a class="brand" href="{{ url_for('main.index') }}">VIBE<span>–</span>FASHION<span class="brand-dot">.</span></a>
+      <div class="nav-links">
+        <a href="#collection">COLLECTION</a>
+        <a href="#about">OUR STORY</a>
+      </div>
+      <a class="nav-cta" href="#collection">컬렉션 보기 <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-image" role="img" aria-label="자연 속 풍경"></div>
+      <div class="hero-content">
+        <p class="eyebrow"><span class="eyebrow-line"></span> THE NEW EVERYDAY EDIT</p>
+        <h1 id="hero-title">당신의 일상을<br>스타일리시하게</h1>
+        <p class="hero-description">매일의 순간을 더 나답게.<br>당신의 일상에 새로운 무드를 입혀보세요.</p>
+        <a class="button-light" href="#collection">지금 쇼핑하기 <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="hero-bottom"><span>CURATED FOR YOUR EVERYDAY</span><span>SCROLL TO EXPLORE ↓</span></div>
+      <div class="hero-number">01 / 04</div>
+    </section>
+
+    <div class="ticker" aria-label="브랜드 슬로건">
+      <span>MADE FOR YOUR MOMENT</span><span>✳</span><span>WEAR YOUR VIBE</span><span>✳</span><span>STYLE IS A FEELING</span><span>✳</span><span>MADE FOR YOUR MOMENT</span>
+    </div>
+
+    <section id="collection" class="collection section-wrap">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">01 / THE CURATED EDIT</p>
+          <h2>GOOD VIBES,<br><em>GREAT STYLE.</em></h2>
+        </div>
+        <div class="section-intro">
+          <p>고민 없이 손이 가는, 매일 입고 싶은 아이템.<br>바이브 패션이 고른 이번 주의 에센셜을 만나보세요.</p>
+          <span>THE EVERYDAY COLLECTION <span aria-hidden="true">↘</span></span>
+        </div>
+      </div>
+      <div class="row g-3 g-lg-4">
+        {% for product in products %}
+        <div class="col-6 col-lg-3">
+          <article class="product-card">
+            <div class="product-image">
+              {% if product.thumbnail_url %}
+              <img src="{{ product.thumbnail_url }}" alt="{{ product.name }}" loading="lazy">
+              {% else %}
+              <div class="d-flex h-100 align-items-center justify-content-center bg-light text-secondary">이미지 준비 중</div>
+              {% endif %}
+              <span class="image-number">0{{ loop.index }}</span>
+            </div>
+            <div class="product-meta"><span>VIBE SELECT</span></div>
+            <h3>{{ product.name }}</h3>
+            <p class="price">{{ product.price }}</p>
+          </article>
+        </div>
+        {% else %}
+        <div class="col-12">
+          <p class="text-center text-secondary py-5 mb-0">현재 표시할 추천 상품이 없습니다.</p>
+        </div>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section id="about" class="about section-wrap">
+      <div><p class="section-kicker">02 / OUR PHILOSOPHY</p><h2>LESS ORDINARY.<br><em>MORE YOU.</em></h2></div>
+      <div class="about-copy"><span class="about-star">✳</span><p>유행보다 중요한 건 나다운 편안함.<br>특별한 날뿐 아니라 평범한 하루에도<br>당신만의 바이브가 빛날 수 있도록.</p><span>MADE FOR REAL LIFE, MADE FOR YOU.</span></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div><a class="brand footer-brand" href="{{ url_for('main.index') }}">VIBE<span>–</span>FASHION<span class="brand-dot">.</span></a><p>옷을 넘어, 당신의 일상이 되는 스타일.</p></div>
+      <div class="footer-links"><a href="#collection">COLLECTION</a><a href="#about">OUR STORY</a><a href="#hero-title">BACK TO TOP ↑</a></div>
+    </div>
+    <div class="footer-bottom"><span>© VIBE-FASHION. ALL RIGHTS RESERVED.</span><span>YOUR EVERYDAY, YOUR VIBE.</span></div>
+  </footer>
+</body>
+</html>

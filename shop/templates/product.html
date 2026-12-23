@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ product.name }} - 파이썬 쇼핑몰{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="thumb" style="height:220px">📦</div>
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.description }}</p>
+  <p class="price" style="font-size:1.4rem">{{ product.price|won }}</p>
+  <p class="muted">재고: {{ product.stock }}개</p>
+  <form method="post" action="{{ url_for('cart_add', pid=product.id) }}">
+    <input type="number" name="quantity" value="1" min="1" max="{{ product.stock }}" style="width:80px">
+    <button {% if product.stock == 0 %}disabled{% endif %}>{% if product.stock == 0 %}품절{% else %}장바구니 담기{% endif %}</button>
+  </form>
+</div>
+{% endblock %}

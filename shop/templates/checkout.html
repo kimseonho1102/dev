@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>주문서</h2>
+<table>
+  <tr><th>상품</th><th>수량</th><th>소계</th></tr>
+  {% for i in items %}
+  <tr><td>{{ i.product.name }}</td><td>{{ i.quantity }}</td><td>{{ i.subtotal|won }}</td></tr>
+  {% endfor %}
+</table>
+<h3>결제 금액: <span class="price">{{ total|won }}</span></h3>
+<form method="post" class="card">
+  <label>배송지<br><textarea name="address" rows="3" style="width:100%" required></textarea></label>
+  <p><button>결제하기</button></p>
+</form>
+{% endblock %}

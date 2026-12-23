@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>주문 내역</h2>
+{% if not orders %}
+  <p class="muted">주문 내역이 없습니다.</p>
+{% else %}
+<table>
+  <tr><th>주문번호</th><th>주문일시</th><th>금액</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td>
+    <td>{{ o.created_at }}</td>
+    <td>{{ o.total|won }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endif %}
+{% endblock %}

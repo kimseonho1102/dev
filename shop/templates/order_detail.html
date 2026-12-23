@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>주문 #{{ order.id }}</h2>
+<p class="muted">{{ order.created_at }} · 배송지: {{ order.address }}</p>
+<table>
+  <tr><th>상품</th><th>단가</th><th>수량</th><th>소계</th></tr>
+  {% for i in items %}
+  <tr><td>{{ i.name }}</td><td>{{ i.price|won }}</td><td>{{ i.quantity }}</td><td>{{ (i.price * i.quantity)|won }}</td></tr>
+  {% endfor %}
+</table>
+<h3>총 결제 금액: <span class="price">{{ order.total|won }}</span></h3>
+{% endblock %}

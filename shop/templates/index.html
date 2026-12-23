@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if q %}'{{ q }}' 검색 결과{% else %}전체 상품{% endif %}</h2>
+{% if not products %}<p class="muted">상품이 없습니다.</p>{% endif %}
+<div class="grid">
+  {% for p in products %}
+  <div class="card">
+    <a href="{{ url_for('product_detail', pid=p.id) }}">
+      <div class="thumb">📦</div>
+      <strong>{{ p.name }}</strong>
+      <p class="muted">{{ p.description }}</p>
+      <div class="price">{{ p.price|won }}</div>
+      {% if p.stock == 0 %}<div class="muted">품절</div>{% endif %}
+    </a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

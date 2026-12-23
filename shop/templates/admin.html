@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>관리자</h2>
+
+<h3>상품 등록</h3>
+<form method="post" action="{{ url_for('admin_save_product') }}" class="card">
+  <input name="name" placeholder="상품명" required>
+  <input name="description" placeholder="설명" style="width:260px">
+  <input name="price" type="number" min="0" placeholder="가격" required style="width:110px">
+  <input name="stock" type="number" min="0" placeholder="재고" required style="width:90px">
+  <button>등록</button>
+</form>
+
+<h3>상품 관리</h3>
+<table>
+  <tr><th>ID</th><th>상품명 / 설명 / 가격 / 재고</th><th></th></tr>
+  {% for p in products %}
+  <tr>
+    <td>{{ p.id }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_save_product', pid=p.id) }}">
+        <input name="name" value="{{ p.name }}" required>
+        <input name="description" value="{{ p.description }}">
+        <input name="price" type="number" min="0" value="{{ p.price }}" style="width:100px" required>
+        <input name="stock" type="number" min="0" value="{{ p.stock }}" style="width:70px" required>
+        <button>저장</button>
+      </form>
+    </td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('admin_delete_product', pid=p.id) }}" onsubmit="return confirm('삭제할까요?')">
+        <button class="danger">삭제</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+<h3>전체 주문</h3>
+<table>
+  <tr><th>주문번호</th><th>회원</th><th>일시</th><th>금액</th></tr>
+  {% for o in orders %}
+  <tr>
+    <td><a href="{{ url_for('order_detail', oid=o.id) }}">#{{ o.id }}</a></td>
+    <td>{{ o.username }}</td><td>{{ o.created_at }}</td><td>{{ o.total|won }}</td>
+  </tr>
+  {% endfor %}
+</table>
+{% endblock %}

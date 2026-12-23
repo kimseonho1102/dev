@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>장바구니</h2>
+{% if not items %}
+  <p class="muted">장바구니가 비어 있습니다. <a href="{{ url_for('index') }}">쇼핑하러 가기</a></p>
+{% else %}
+<table>
+  <tr><th>상품</th><th>가격</th><th>수량</th><th>소계</th><th></th></tr>
+  {% for i in items %}
+  <tr>
+    <td><a href="{{ url_for('product_detail', pid=i.product.id) }}">{{ i.product.name }}</a></td>
+    <td>{{ i.product.price|won }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('cart_update', pid=i.product.id) }}">
+        <input type="number" name="quantity" value="{{ i.quantity }}" min="1" max="{{ i.product.stock }}" style="width:70px">
+        <button>변경</button>
+      </form>
+    </td>
+    <td>{{ i.subtotal|won }}</td>
+    <td>
+      <form class="inline" method="post" action="{{ url_for('cart_update', pid=i.product.id) }}">
+        <input type="hidden" name="quantity" value="0">
+        <button class="danger">삭제</button>
+      </form>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+<h3>합계: <span class="price">{{ total|won }}</span></h3>
+<a class="btn" href="{{ url_for('checkout') }}">주문하기</a>
+{% endif %}
+{% endblock %}
