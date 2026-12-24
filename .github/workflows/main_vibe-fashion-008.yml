@@ -40,7 +40,6 @@ jobs:
           path: |
             .
             !antenv/
-            !shop/
 
       # 🚫 Opting Out of Oryx Build
       # If you prefer to disable the Oryx build process during deployment, follow these steps:
@@ -64,9 +63,9 @@ jobs:
       - name: Login to Azure
         uses: azure/login@v2
         with:
-          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_73163414005F4413A698E092DE21112B }}
-          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_C2C08E2296F44A9686A0D0D8C9B676C4 }}
-          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_48EFB33A3C5A41B4861A4E801A6AF993 }}
+          client-id: ${{ secrets.AZUREAPPSERVICE_CLIENTID_83924526D0E04EEAAF839FE5F0124A4C }}
+          tenant-id: ${{ secrets.AZUREAPPSERVICE_TENANTID_1FF3F5EFA7F44A3A868588A0C5603F15 }}
+          subscription-id: ${{ secrets.AZUREAPPSERVICE_SUBSCRIPTIONID_6BBC3607167E4A3794F9C0911D53472F }}
 
       - name: 'Deploy to Azure Web App'
         uses: azure/webapps-deploy@v3
